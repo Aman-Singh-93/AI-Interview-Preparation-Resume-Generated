@@ -1,0 +1,40 @@
+const {Router}  = require('express');
+const { registerUserController } = require('../controllers/auth.controller');
+const authController = require("../controllers/auth.controller");
+const authMiddleware = require ("../middlewares/auth.middleware")
+
+const authRouter  = Router()
+
+
+/**
+ * @route Post/api/auth/register
+ * @description Register a new user
+ * @access Public
+ */  
+authRouter.post("/register", authController. registerUserController)
+
+
+/**
+ * @route Post/api/auth/login
+ * @description login user with email and password
+ * @access public
+ */
+authRouter.post("/login", authController.loginUserController)
+
+
+/**
+ * @route get/api/auth/logout
+ * @description clear token from user cookie and add the token in blacklist
+ * @access public
+ */
+  authRouter.get("/logout", authController.logoutUserController)
+
+  /**
+   * @route get /api/auth/get-me
+   * @description get the current logged in user details
+   * @access private
+   */
+  authRouter.get("/get-me", authMiddleware.authUser,authController.getMeController)  
+
+
+module.exports = authRouter;
